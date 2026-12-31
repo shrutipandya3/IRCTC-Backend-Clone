@@ -1,0 +1,61 @@
+import app from './app.js';
+import { config } from './config/config.js';
+import { redis } from './config/redis.js';
+
+let server;
+let isShuttingDown = false;
+
+async function start() {
+    try {
+
+        await redis.connect();
+        console.log('Redis connected');
+
+
+        server = app.listen(config.port, () => {
+            console.log(`Server running on port ${config.port} in ${config.env} mode`);
+        });
+    } catch (err) {
+        console.error('Failed to start server:', err);
+        await Promise.allSettled([redis.disconnect()]);
+        process.exit(1);
+    }
+}
+
+async function shutdown(signal) {
+    if (isShuttingDown) return;
+    isShuttingDown = true;
+    console.log(`${signal} received, shutting down...`);
+
+    // safety net: force exit if shutdown hangs
+    setTimeout(() => {
+        console.error('Shutdown timed out, forcing exit');
+        process.exit(1);
+    }, 10_000).unref();
+
+    const closeConnections = async () => {
+        const results = await Promise.allSettled([
+            redis.disconnect().then(() => console.log('Redis disconnected')),
+        ]);
+
+        const failed = results.filter((r) => r.status === 'rejected');
+        if (failed.length > 0) {
+            failed.forEach((r) => console.error('Error during shutdown:', r.reason));
+            process.exit(1);
+        }
+
+        process.exit(0);
+    };
+
+    // 1. stop accepting new requests, wait for in-flight ones to finish
+    if (server) {
+        server.close(closeConnections);
+    } else {
+        await closeConnections();
+    }
+}
+
+process.on('SIGTERM', () => shutdown('SIGTERM'));
+process.on('SIGINT', () => shutdown('SIGINT'));
+
+start();

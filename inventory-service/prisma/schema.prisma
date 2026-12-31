@@ -1,0 +1,110 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum SegmentStatus {
+  LOCKED     // temporary hold, expires at lockExpiresAt
+  BOOKED     // confirmed
+  CANCELLED  // booking cancelled after confirmation
+  EXPIRED    // lock timed out (set by cleanup job)
+}
+
+model ScheduleInventory {
+  id            String   @id @default(uuid())
+  scheduleId    String   @unique
+  trainId       String
+  trainNumber   String
+  trainName     String
+  departureDate DateTime @db.Date
+  totalSeats    Int
+  status        String   @default("ACTIVE")
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  seats SeatInventory[]
+
+  @@index([trainId])
+  @@index([scheduleId, status])
+  @@index([departureDate])
+  @@map("schedule_inventories")
+}
+
+model SeatInventory {
+  id                  String   @id @default(uuid())
+  scheduleInventoryId String
+  scheduleId          String
+  seatId              String
+  seatNumber          Int
+  seatType            String
+  basePrice           Float    // full-journey price; segment fare is computed from this
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  scheduleInventory ScheduleInventory @relation(fields: [scheduleInventoryId], references: [id], onDelete: Cascade)
+  segments          SeatSegment[]
+
+  @@unique([scheduleId, seatId])
+  @@unique([scheduleId, seatNumber])
+  @@index([scheduleId])
+  @@map("seat_inventories")
+}
+
+model RouteStop {
+  id             String @id @default(uuid())
+  scheduleId     String
+  stationId      String
+  stationName    String
+  stationCode    String
+  sequenceNumber Int
+
+  @@unique([scheduleId, stationId])
+  @@unique([scheduleId, sequenceNumber])
+  @@index([scheduleId])
+  @@map("route_stops")
+}
+
+// The ONLY place lock/booking state lives.
+// Range is [fromSeq, toSeq): 1->4 and 4->8 do NOT conflict.
+// Full journey = fromSeq 1, toSeq N. Seat availability = absence of an active row.
+model SeatSegment {
+  id            String        @id @default(uuid())
+  scheduleId    String
+  seatId        String
+  fromSeq       Int
+  toSeq         Int
+  status        SegmentStatus @default(LOCKED)
+  lockedBy      String?
+  lockExpiresAt DateTime?     // only meaningful while LOCKED
+  bookingId     String?
+  version       Int           @default(0)
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  seat SeatInventory @relation(fields: [scheduleId, seatId], references: [scheduleId, seatId], onDelete: Cascade)
+
+  @@index([scheduleId, seatId, status])
+  @@index([lockExpiresAt, status])
+  @@index([bookingId])
+  @@map("seat_segments")
+}
+
+model IdempotencyRecord {
+  id          String   @id @default(uuid())
+  eventKey    String   @unique
+  // Stored result of the original call, replayed verbatim on retries.
+  response    Json?
+  processedAt DateTime @default(now())
+
+  @@map("idempotency_records")
+}
+

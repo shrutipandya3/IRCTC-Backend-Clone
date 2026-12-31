@@ -1,0 +1,42 @@
+# Dependencies
+node_modules/
+
+# Environment variables (keep secrets out of git)
+.env
+.env.*
+!.env.example
+
+# Prisma generated client, CLI skill folders, & local DB artifacts (keep prisma/schema.prisma & prisma/migrations/)
+src/generated/
+**/src/generated/
+generated/
+*.db
+*.db-journal
+.agents/
+.claude/
+.windsurf/
+skills-lock.json
+
+# Logs
+logs/
+**/logs/
+*.log
+
+# Build & test outputs
+dist/
+dist-ssr/
+build/
+coverage/
+*.local
+
+# Editor & OS files
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

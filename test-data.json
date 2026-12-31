@@ -1,0 +1,262 @@
+{
+    "stations": [
+        {
+            "name": "Jabalpur",
+            "code": "JBP",
+            "city": "Jabalpur",
+            "state": "Madhya Pradesh"
+        },
+        {
+            "name": "Madan Mahal",
+            "code": "MML",
+            "city": "Jabalpur",
+            "state": "Madhya Pradesh"
+        },
+        {
+            "name": "Rani Kamlapati",
+            "code": "RKMP",
+            "city": "Bhopal",
+            "state": "Madhya Pradesh"
+        },
+        {
+            "name": "Bhopal",
+            "code": "BPL",
+            "city": "Bhopal",
+            "state": "Madhya Pradesh"
+        },
+        {
+            "name": "Damoh",
+            "code": "DMO",
+            "city": "Damoh",
+            "state": "Madhya Pradesh"
+        },
+        {
+            "name": "Sagour",
+            "code": "SGO",
+            "city": "Sagar",
+            "state": "Madhya Pradesh"
+        },
+        {
+            "name": "Gwalior",
+            "code": "GWL",
+            "city": "Gwalior",
+            "state": "Madhya Pradesh"
+        },
+        {
+            "name": "Agra",
+            "code": "AGC",
+            "city": "Agra",
+            "state": "Uttar Pradesh"
+        },
+        {
+            "name": "Mathura",
+            "code": "MTJ",
+            "city": "Mathura",
+            "state": "Uttar Pradesh"
+        },
+        {
+            "name": "HZ. NMZ",
+            "code": "NZM",
+            "city": "New Delhi",
+            "state": "Delhi"
+        }
+    ],
+    "trains": [
+        {
+            "trainNumber": "12198",
+            "trainName": "Shridham Express",
+            "coachName": "AC",
+            "seats": [
+                {
+                    "seatNumber": 1,
+                    "seatType": "LOWER",
+                    "price": 500
+                },
+                {
+                    "seatNumber": 2,
+                    "seatType": "MIDDLE",
+                    "price": 400
+                },
+                {
+                    "seatNumber": 3,
+                    "seatType": "UPPER",
+                    "price": 350
+                },
+                {
+                    "seatNumber": 4,
+                    "seatType": "LOWER",
+                    "price": 500
+                },
+                {
+                    "seatNumber": 5,
+                    "seatType": "SIDE_LOWER",
+                    "price": 450
+                },
+                {
+                    "seatNumber": 6,
+                    "seatType": "SIDE_UPPER",
+                    "price": 380
+                },
+                {
+                    "seatNumber": 7,
+                    "seatType": "LOWER",
+                    "price": 500
+                },
+                {
+                    "seatNumber": 8,
+                    "seatType": "MIDDLE",
+                    "price": 400
+                },
+                {
+                    "seatNumber": 9,
+                    "seatType": "UPPER",
+                    "price": 350
+                },
+                {
+                    "seatNumber": 10,
+                    "seatType": "LOWER",
+                    "price": 500
+                }
+            ]
+        },
+        {
+            "trainNumber": "22181",
+            "trainName": "HZ NZM SF Express",
+            "coachName": "AC",
+            "seats": [
+                {
+                    "seatNumber": 1,
+                    "seatType": "LOWER",
+                    "price": 500
+                },
+                {
+                    "seatNumber": 2,
+                    "seatType": "MIDDLE",
+                    "price": 400
+                },
+                {
+                    "seatNumber": 3,
+                    "seatType": "UPPER",
+                    "price": 350
+                },
+                {
+                    "seatNumber": 4,
+                    "seatType": "LOWER",
+                    "price": 500
+                },
+                {
+                    "seatNumber": 5,
+                    "seatType": "SIDE_LOWER",
+                    "price": 450
+                },
+                {
+                    "seatNumber": 6,
+                    "seatType": "SIDE_UPPER",
+                    "price": 380
+                },
+                {
+                    "seatNumber": 7,
+                    "seatType": "LOWER",
+                    "price": 500
+                },
+                {
+                    "seatNumber": 8,
+                    "seatType": "MIDDLE",
+                    "price": 400
+                },
+                {
+                    "seatNumber": 9,
+                    "seatType": "UPPER",
+                    "price": 350
+                },
+                {
+                    "seatNumber": 10,
+                    "seatType": "LOWER",
+                    "price": 500
+                }
+            ]
+        }
+    ],
+    "routes": [
+        {
+            "trainId": "REPLACE_WITH_SHRIDHAM_EXPRESS_TRAIN_ID",
+            "stations": [
+                {
+                    "stationId": "REPLACE_WITH_JABALPUR_STATION_ID",
+                    "sequenceNumber": 1,
+                    "distanceFromOrigin": 0
+                },
+                {
+                    "stationId": "REPLACE_WITH_MADAN_MAHAL_STATION_ID",
+                    "sequenceNumber": 2,
+                    "distanceFromOrigin": 5
+                },
+                {
+                    "stationId": "REPLACE_WITH_RANI_KAMLAPATI_STATION_ID",
+                    "sequenceNumber": 3,
+                    "distanceFromOrigin": 335
+                },
+                {
+                    "stationId": "REPLACE_WITH_BHOPAL_STATION_ID",
+                    "sequenceNumber": 4,
+                    "distanceFromOrigin": 342
+                },
+                {
+                    "stationId": "REPLACE_WITH_AGRA_STATION_ID",
+                    "sequenceNumber": 5,
+                    "distanceFromOrigin": 850
+                },
+                {
+                    "stationId": "REPLACE_WITH_MATHURA_STATION_ID",
+                    "sequenceNumber": 6,
+                    "distanceFromOrigin": 905
+                },
+                {
+                    "stationId": "REPLACE_WITH_HZ_NMZ_STATION_ID",
+                    "sequenceNumber": 7,
+                    "distanceFromOrigin": 1045
+                }
+            ]
+        },
+        {
+            "trainId": "REPLACE_WITH_HZ_NZM_SF_EXPRESS_TRAIN_ID",
+            "stations": [
+                {
+                    "stationId": "REPLACE_WITH_JABALPUR_STATION_ID",
+                    "sequenceNumber": 1,
+                    "distanceFromOrigin": 0
+                },
+                {
+                    "stationId": "REPLACE_WITH_DAMOH_STATION_ID",
+                    "sequenceNumber": 2,
+                    "distanceFromOrigin": 195
+                },
+                {
+                    "stationId": "REPLACE_WITH_SAGOUR_STATION_ID",
+                    "sequenceNumber": 3,
+                    "distanceFromOrigin": 273
+                },
+                {
+                    "stationId": "REPLACE_WITH_GWALIOR_STATION_ID",
+                    "sequenceNumber": 4,
+                    "distanceFromOrigin": 650
+                },
+                {
+                    "stationId": "REPLACE_WITH_AGRA_STATION_ID",
+                    "sequenceNumber": 5,
+                    "distanceFromOrigin": 768
+                },
+                {
+                    "stationId": "REPLACE_WITH_MATHURA_STATION_ID",
+                    "sequenceNumber": 6,
+                    "distanceFromOrigin": 822
+                },
+                {
+                    "stationId": "REPLACE_WITH_HZ_NMZ_STATION_ID",
+                    "sequenceNumber": 7,
+                    "distanceFromOrigin": 962
+                }
+            ]
+        }
+    ]
+}
